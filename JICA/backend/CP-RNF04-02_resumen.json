@@ -1,0 +1,228 @@
+{
+    "metrics": {
+        "data_received": {
+            "rate": 58477.1437173196,
+            "count": 5950740
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 4740,
+            "value": 0
+        },
+        "http_reqs": {
+            "rate": 46.57936008296362,
+            "count": 4740
+        },
+        "data_sent": {
+            "rate": 12574.992499494669,
+            "count": 1279654
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0
+        },
+        "iterations": {
+            "count": 4738,
+            "rate": 46.55970634453199
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 30.71434162447252,
+            "min": 3.1003,
+            "med": 12.71455,
+            "max": 701.5992,
+            "p(90)": 66.50622000000001,
+            "p(95)": 155.84289500000003
+        },
+        "http_req_failed{scenario:etapa_100}": {
+            "passes": 0,
+            "fails": 2947,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.06953149789029536,
+            "min": 0,
+            "med": 0,
+            "max": 15.4328,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_receiving": {
+            "avg": 0.38230170886075854,
+            "min": 0,
+            "med": 0,
+            "max": 8.0462,
+            "p(90)": 0.9575600000000002,
+            "p(95)": 1.1672500000000001
+        },
+        "vus": {
+            "value": 78,
+            "min": 0,
+            "max": 100
+        },
+        "http_req_failed{scenario:etapa_50}": {
+            "passes": 0,
+            "fails": 1491,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_req_duration{scenario:etapa_10}": {
+            "avg": 19.226714333333334,
+            "min": 6.4019,
+            "med": 13.4139,
+            "max": 144.234,
+            "p(90)": 23.535330000000002,
+            "p(95)": 41.415625000000304,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "vus_max": {
+            "max": 150,
+            "value": 150,
+            "min": 150
+        },
+        "http_reqs{scenario:etapa_10}": {
+            "count": 300,
+            "rate": 2.948060764744533,
+            "thresholds": {
+                "count>0": false
+            }
+        },
+        "http_reqs{scenario:etapa_50}": {
+            "count": 1491,
+            "rate": 14.651862000780328,
+            "thresholds": {
+                "count>0": false
+            }
+        },
+        "iteration_duration": {
+            "min": 1004.1508,
+            "med": 1013.33685,
+            "max": 1353.9636,
+            "p(90)": 1067.07056,
+            "p(95)": 1156.238795,
+            "avg": 1031.330504959901
+        },
+        "http_reqs{scenario:etapa_100}": {
+            "count": 2947,
+            "rate": 28.959783579007127,
+            "thresholds": {
+                "count>0": false
+            }
+        },
+        "checks": {
+            "passes": 14214,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "http_req_duration{scenario:etapa_100}": {
+            "p(90)": 75.93982000000005,
+            "p(95)": 160.9384199999999,
+            "avg": 33.7467859178826,
+            "min": 3.1003,
+            "med": 12.6433,
+            "max": 351.277,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_req_duration": {
+            "min": 3.1003,
+            "med": 12.71455,
+            "max": 701.5992,
+            "p(90)": 66.50622000000001,
+            "p(95)": 155.84289500000003,
+            "avg": 30.71434162447252
+        },
+        "http_req_failed{scenario:etapa_10}": {
+            "passes": 0,
+            "fails": 300,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_req_duration{scenario:etapa_50}": {
+            "max": 204.4525,
+            "p(90)": 65.4318,
+            "p(95)": 129.5322,
+            "avg": 26.588262843729012,
+            "min": 6.2839,
+            "med": 12.5884,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_req_waiting": {
+            "min": 3.096,
+            "med": 12.35265,
+            "max": 699.3907,
+            "p(90)": 66.35430000000002,
+            "p(95)": 155.59298500000003,
+            "avg": 30.30286822784807
+        },
+        "http_req_blocked": {
+            "p(95)": 0,
+            "avg": 0.08513246835443038,
+            "min": 0,
+            "med": 0,
+            "max": 20.062,
+            "p(90)": 0
+        },
+        "http_req_sending": {
+            "avg": 0.02917168776371306,
+            "min": 0,
+            "med": 0,
+            "max": 4.6207,
+            "p(90)": 0,
+            "p(95)": 0
+        }
+    },
+    "setup_data": {
+        "investorId": "bd908c13-07f2-4957-a011-0fdb874d2c3c",
+        "monto": 1000,
+        "opportunityId": "be012f03-4a14-4bbf-aea7-6ef2da1da129",
+        "rendimiento": 10
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "estado 201": {
+                "fails": 0,
+                "name": "estado 201",
+                "path": "::estado 201",
+                "id": "5a78d71b162ed041dba68516bfd5b297",
+                "passes": 4738
+            },
+            "devuelve simulationId": {
+                "path": "::devuelve simulationId",
+                "id": "063d73dd2cf7f9a1f4f15642abf97b0d",
+                "passes": 4738,
+                "fails": 0,
+                "name": "devuelve simulationId"
+            },
+            "cálculo correcto (retorno total)": {
+                "name": "cálculo correcto (retorno total)",
+                "path": "::cálculo correcto (retorno total)",
+                "id": "51dfba39e7a98900a5f23719d689847f",
+                "passes": 4738,
+                "fails": 0
+            }
+        }
+    }
+}
