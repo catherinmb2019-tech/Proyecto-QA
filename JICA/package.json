@@ -1,0 +1,14 @@
+{
+  "name": "jica-pruebas",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Orquestación de la suite de pruebas del proyecto JICA (sin dependencias propias).",
+  "scripts": {
+    "setup": "npm --prefix backend install && npm --prefix frontend install && cd backend && npx prisma generate && npx prisma migrate deploy && cd ../frontend && npx playwright install chromium",
+    "test:all": "node scripts/test-all.mjs",
+    "test:backend": "npm --prefix backend test -- --runInBand",
+    "test:frontend": "npm --prefix frontend test",
+    "test:e2e": "node scripts/test-all.mjs --solo=e2e",
+    "test:perf": "node scripts/test-all.mjs --solo=perf"
+  }
+}
