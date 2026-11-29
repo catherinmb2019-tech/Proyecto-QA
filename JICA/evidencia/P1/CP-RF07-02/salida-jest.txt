@@ -1,0 +1,13 @@
+PASS test/unit/simulation.rf07.spec.ts
+  Simulación de inversión (RF-07) · unitaria
+    √ CP-RF07-02: monto 999.99 (justo debajo del mínimo 1000) se rechaza y no se crea simulación (19 ms)
+    √ CP-RF07-02: monto 1000 (igual al mínimo) se acepta y se crea la simulación (2 ms)
+    ○ skipped CP-RF07-01: monto 1000 con retorno 12 % da utilidad 120 y total 1120
+    ○ skipped CP-RF07-03: monto 0 se rechaza (DTO y servicio) y no se crea simulación
+    ○ skipped CP-RF07-03: monto -500 se rechaza (DTO y servicio) y no se crea simulación
+
+Test Suites: 1 passed, 1 total
+Tests:       3 skipped, 2 passed, 5 total
+Snapshots:   0 total
+Time:        1.763 s, estimated 2 s
+Ran all test suites matching test/unit/simulation.rf07.spec.ts with tests matching "CP-RF07-02".

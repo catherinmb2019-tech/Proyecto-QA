@@ -1,0 +1,7 @@
+herramienta                      | resultado                                                                      | hallazgos
+Lighthouse                       | Puntuación de accesibilidad 100/100; no se detectaron problemas automáticos    | no crítico
+axe DevTools                     | No se detectaron incidencias automáticas de accesibilidad                      | no crítico
+Teclado                          | Todos los campos y botones fueron accesibles con Tab y Shift+Tab               | no crítico
+Teclado                          | El foco visual fue visible en los elementos interactivos                       | no crítico
+Teclado                          | La tecla Enter activó correctamente los botones                                | no crítico
+Teclado/axe con errores visibles | Los mensajes de validación fueron visibles y asociables a los campos con error | no crítico

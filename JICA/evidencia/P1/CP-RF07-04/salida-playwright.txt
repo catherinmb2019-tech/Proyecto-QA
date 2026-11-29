@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests\e2e\simulation\simulacion-real.spec.ts:26:3 › Simulación desde la interfaz (backend real) › CP-RF07-04: monto 1000 en Café Alma muestra ROI 10 %, ganancia 100 y total 1100 (872ms)
+
+  1 passed (1.8s)

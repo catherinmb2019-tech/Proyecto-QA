@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests\e2e\navegacion\detalle-inexistente.spec.ts:33:3 › Detalle con id inexistente (backend real) › CP-RF10-01: un id inexistente muestra mensaje claro de no encontrada y forma de volver (2.0s)
+
+  1 passed (2.9s)

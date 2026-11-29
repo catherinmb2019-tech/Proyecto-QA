@@ -1,0 +1,9 @@
+backend/src/investments/factories/risk-assessment.factory.ts:18:  static create(score: number): RiskAssessment {
+backend/src/investments/factories/risk-assessment.factory.ts:19:    if (score >= 80) {
+backend/src/investments/factories/risk-assessment.factory.ts:23:    if (score >= 50) {
+backend/src/simulation/strategies/high-risk.strategy.ts:4:  calculateRisk(score: number): string {
+backend/src/simulation/strategies/low-risk.strategy.ts:4:  calculateRisk(score: number): string {
+backend/src/simulation/strategies/medium-risk.strategy.ts:4:  calculateRisk(score: number): string {
+backend/src/simulation/strategies/risk-context.service.ts:10:  calculate(score: number): string {
+backend/src/simulation/strategies/risk-context.service.ts:11:    return this.strategy.calculateRisk(score);
+backend/src/simulation/strategies/risk-strategy.interface.ts:2:  calculateRisk(score: number): string;

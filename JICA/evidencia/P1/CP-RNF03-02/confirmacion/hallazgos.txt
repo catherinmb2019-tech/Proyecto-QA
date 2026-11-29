@@ -1,0 +1,6 @@
+herramienta  | resultado                                                               | hallazgos
+Lighthouse   | Reporte de accesibilidad ejecutado en modo Instantánea (Snapshot)       | no crítico
+axe DevTools | No se detectaron incidencias automáticas de accesibilidad (0 hallazgos) | no crítico
+Teclado      | Todos los controles fueron accesibles mediante Tab y Shift+Tab          | no crítico
+Teclado      | El foco visual fue visible durante la navegación                        | no crítico
+Teclado      | La tecla Enter activó correctamente las acciones disponibles            | no crítico

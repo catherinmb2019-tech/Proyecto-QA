@@ -1,0 +1,15 @@
+PS C:\Users\Tamara\Documents\2026\II Semestre\QA\Proyecto QA\Proyecto-QA\JICA\backend> npx jest test/unit/risk-assessment.spec.ts
+ PASS  test/unit/risk-assessment.spec.ts
+  Umbrales del componente de riesgo (RF-06) · unitaria
+    √ CP-RF06-02: score 85 se clasifica como LOW (3 ms)
+    √ CP-RF06-02: score 80 se clasifica como LOW (1 ms)
+    √ CP-RF06-02: score 79 se clasifica como MEDIUM (1 ms)
+    √ CP-RF06-02: score 50 se clasifica como MEDIUM (1 ms)
+    √ CP-RF06-02: score 49 se clasifica como HIGH (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        0.823 s, estimated 2 s
+Ran all test suites matching test/unit/risk-assessment.spec.ts.
+PS C:\Users\Tamara\Documents\2026\II Semestre\QA\Proyecto QA\Proyecto-QA\JICA\backend> 
