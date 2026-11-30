@@ -1,0 +1,9 @@
+Verificación en ejecución de hallazgos de la inspección (CP-RNF02-01)
+Fecha: 28/11/2026. Base de datos temporal y aislada (migraciones + seed). Datos sintéticos; la prueba temporal se eliminó después de ejecutarla.
+
+H-02 Segunda confirmación de la misma oportunidad: confirmar 1000 -> 201; confirmar 700 -> 201; mismo intentId; queda 1 fila con monto 700 (la confirmación de 1000 se sobrescribió).
+H-20 Simular 999999 con capital disponible de 15000: responde 201 (no se valida el máximo).
+H-23 GET /opportunities devuelve 9; GET /opportunities?riskLevel=high devuelve 9, con niveles medium, low y high (el filtro se ignora).
+H-04 Oportunidad eliminada lógicamente (deletedAt con valor): GET /opportunities/:id -> 200; GET /opportunities/:id/financial-detail -> 200.
+H-18 riskSummary de una oportunidad de riesgo bajo: "Nivel de riesgo low".
+Acceso precargado en AuthPage (fuera de alcance): POST /auth/login con ese usuario y contraseña -> 401.

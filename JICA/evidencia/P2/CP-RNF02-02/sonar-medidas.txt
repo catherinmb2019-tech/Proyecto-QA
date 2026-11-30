@@ -1,0 +1,12 @@
+Medidas del proyecto jica (SonarQube Community Build 26.11.0.134175, Overall code), leídas el 28/11/2026
+Líneas de código: 3284 (TypeScript 3200, CSS 84) en 141 archivos
+Deuda técnica: 11 min; razón de deuda: 0,0 % (11 / (3284 x 30) x 100 = 0,011 %); calificación A; problemas de mantenibilidad: 4
+Duplicación: 0,0 % (0 bloques duplicados)
+Complejidad ciclomática total: 391 (backend 131, frontend 260); complejidad cognitiva total: 122
+Fiabilidad: 8 bugs; vulnerabilidades: 0; security hotspots: 0
+
+Problemas abiertos (mantenibilidad)
+typescript:S7773 backend/src/config/configuration.ts:3, 16 y 20 - usar Number.parseInt (2 min cada uno)
+typescript:S2187 frontend/tests/unit/features/investments/hooks/useInvestments.test.ts - archivo de prueba sin pruebas (5 min)
+Problemas abiertos (fiabilidad)
+typescript:S9383 (promesas sin manejar): backend/src/main.ts:40; AuthPage.tsx:32; RegisterPage.tsx:38; useUploadFinancialDocument.ts:12; useConfirmSimulation.ts:12 y 13; DashboardLayout.tsx:23; SimulationPage.tsx:81 (5 min cada uno)

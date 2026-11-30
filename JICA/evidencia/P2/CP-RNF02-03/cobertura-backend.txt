@@ -1,0 +1,988 @@
+FAIL tests/integration/confirmacion.int.spec.ts (9.393 s)
+  ● RF-08 Confirmación (integración) › CP-RF08-01: confirmación válida con efecto de lado › responde 201 con estado CONFIRMED
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "CONFIRMED"
+    Received: "confirmed"
+
+    [0m [90m 93 |[39m     it([32m'responde 201 con estado CONFIRMED'[39m[33m,[39m () [33m=>[39m {
+     [90m 94 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 95 |[39m       expect(res[33m.[39mbody[33m.[39mstatus)[33m.[39mtoBe([32m'CONFIRMED'[39m)[33m;[39m
+     [90m    |[39m                               [31m[1m^[22m[39m
+     [90m 96 |[39m     })[33m;[39m
+     [90m 97 |[39m
+     [90m 98 |[39m     it([32m'registra 1 intención confirmada por 1000'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:95:31)
+
+  ● RF-08 Confirmación (integración) › CP-RF08-01: confirmación válida con efecto de lado › actualiza currentAmount de 5000 a 6000
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6000
+    Received: 5000
+
+    [0m [90m 104 |[39m     it([32m'actualiza currentAmount de 5000 a 6000'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 105 |[39m       [36mconst[39m opp [33m=[39m [36mawait[39m prisma[33m.[39minvestmentOpportunity[33m.[39mfindUnique({ where[33m:[39m { id[33m:[39m oppId } })[33m;[39m
+    [31m[1m>[22m[39m[90m 106 |[39m       expect([33mNumber[39m(opp[33m![39m[33m.[39mcurrentAmount))[33m.[39mtoBe([35m6000[39m)[33m;[39m
+     [90m     |[39m                                          [31m[1m^[22m[39m
+     [90m 107 |[39m     })[33m;[39m
+     [90m 108 |[39m   })[33m;[39m
+     [90m 109 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:106:42)
+
+  ● RF-08 Confirmación (integración) › CP-RF08-04: simulación ajena -> 403 o 404, sin intención para B
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 400
+    Received array: [403, 404]
+
+    [0m [90m 117 |[39m   it([32m'CP-RF08-04: simulación ajena -> 403 o 404, sin intención para B'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 118 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m confirmar([36mawait[39m simular(invA[33m,[39m [35m800[39m)[33m,[39m invB)[33m;[39m
+    [31m[1m>[22m[39m[90m 119 |[39m     expect([[35m403[39m[33m,[39m [35m404[39m])[33m.[39mtoContain(res[33m.[39mstatus)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 120 |[39m     expect([36mawait[39m prisma[33m.[39minvestmentIntent[33m.[39mcount({ where[33m:[39m { investorId[33m:[39m invB } }))[33m.[39mtoBe([35m0[39m)[33m;[39m
+     [90m 121 |[39m   })[33m;[39m
+     [90m 122 |[39m })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:119:24)
+
+FAIL test/unit/auth.service.spec.ts
+  ● AuthService › should register investor successfully
+
+    BadRequestException: No se pudo crear el perfil inversionista
+
+    [0m [90m 21 |[39m
+     [90m 22 |[39m     [36mif[39m ([33m![39muser[33m.[39minvestor) {
+    [31m[1m>[22m[39m[90m 23 |[39m       [36mthrow[39m [36mnew[39m [33mBadRequestException[39m([32m'No se pudo crear el perfil inversionista'[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 24 |[39m     }
+     [90m 25 |[39m
+     [90m 26 |[39m     [36mreturn[39m {[0m
+
+      at AuthService.register (src/auth/auth.service.ts:23:13)
+      at Object.<anonymous> (test/unit/auth.service.spec.ts:47:20)
+
+FAIL test/unit/opportunities.controller.auth.spec.ts
+  ● OpportunitiesController Auth Guards › should allow investor user in investor guard
+
+    TypeError: Cannot read properties of undefined (reading 'x-investor-id')
+
+    [0m [90m  6 |[39m   canActivate(context[33m:[39m [33mExecutionContext[39m)[33m:[39m boolean {
+     [90m  7 |[39m     [36mconst[39m request [33m=[39m context[33m.[39mswitchToHttp()[33m.[39mgetRequest[33m<[39m[33mAuthenticatedInvestorRequest[39m[33m>[39m()[33m;[39m
+    [31m[1m>[22m[39m[90m  8 |[39m     [36mconst[39m investorIdHeader [33m=[39m request[33m.[39mheaders[[32m'x-investor-id'[39m][33m;[39m
+     [90m    |[39m                                             [31m[1m^[22m[39m
+     [90m  9 |[39m     [36mconst[39m investorId [33m=[39m [33mArray[39m[33m.[39misArray(investorIdHeader) [33m?[39m investorIdHeader[[35m0[39m] [33m:[39m investorIdHeader[33m;[39m
+     [90m 10 |[39m
+     [90m 11 |[39m     [36mif[39m ([33m![39minvestorId) {[0m
+
+      at InvestorGuard.canActivate (src/auth/guards/investor.guard.ts:8:45)
+      at Object.<anonymous> (test/unit/opportunities.controller.auth.spec.ts:43:26)
+
+  ● OpportunitiesController Auth Guards › should attach demo investor user when no authenticated user exists in MVP mode
+
+    TypeError: Cannot read properties of undefined (reading 'x-investor-id')
+
+    [0m [90m  6 |[39m   canActivate(context[33m:[39m [33mExecutionContext[39m)[33m:[39m boolean {
+     [90m  7 |[39m     [36mconst[39m request [33m=[39m context[33m.[39mswitchToHttp()[33m.[39mgetRequest[33m<[39m[33mAuthenticatedInvestorRequest[39m[33m>[39m()[33m;[39m
+    [31m[1m>[22m[39m[90m  8 |[39m     [36mconst[39m investorIdHeader [33m=[39m request[33m.[39mheaders[[32m'x-investor-id'[39m][33m;[39m
+     [90m    |[39m                                             [31m[1m^[22m[39m
+     [90m  9 |[39m     [36mconst[39m investorId [33m=[39m [33mArray[39m[33m.[39misArray(investorIdHeader) [33m?[39m investorIdHeader[[35m0[39m] [33m:[39m investorIdHeader[33m;[39m
+     [90m 10 |[39m
+     [90m 11 |[39m     [36mif[39m ([33m![39minvestorId) {[0m
+
+      at InvestorGuard.canActivate (src/auth/guards/investor.guard.ts:8:45)
+      at Object.<anonymous> (test/unit/opportunities.controller.auth.spec.ts:54:26)
+
+  ● OpportunitiesController Auth Guards › should throw ForbiddenException when user is not investor
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: ForbiddenException
+    Received constructor: TypeError
+
+    Received message: "Cannot read properties of undefined (reading 'x-investor-id')"
+
+        [0m [90m  6 |[39m   canActivate(context[33m:[39m [33mExecutionContext[39m)[33m:[39m boolean {
+         [90m  7 |[39m     [36mconst[39m request [33m=[39m context[33m.[39mswitchToHttp()[33m.[39mgetRequest[33m<[39m[33mAuthenticatedInvestorRequest[39m[33m>[39m()[33m;[39m
+        [31m[1m>[22m[39m[90m  8 |[39m     [36mconst[39m investorIdHeader [33m=[39m request[33m.[39mheaders[[32m'x-investor-id'[39m][33m;[39m
+         [90m    |[39m                                             [31m[1m^[22m[39m
+         [90m  9 |[39m     [36mconst[39m investorId [33m=[39m [33mArray[39m[33m.[39misArray(investorIdHeader) [33m?[39m investorIdHeader[[35m0[39m] [33m:[39m investorIdHeader[33m;[39m
+         [90m 10 |[39m
+         [90m 11 |[39m     [36mif[39m ([33m![39minvestorId) {[0m
+
+      at InvestorGuard.canActivate (src/auth/guards/investor.guard.ts:8:45)
+      at test/unit/opportunities.controller.auth.spec.ts:60:32
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (test/unit/opportunities.controller.auth.spec.ts:60:74)
+      at Object.<anonymous> (test/unit/opportunities.controller.auth.spec.ts:60:74)
+
+[31m[Nest] 30340  - [39m11/28/2026, 2:36:38 PM [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mPOST /api/v1/opportunities/68ae2cac-bd29-457b-9682-3668ec2dbae3/simulations[39m
+[31m[Nest] 30340  - [39m11/28/2026, 2:36:38 PM [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.investmentSimulation.create()` invocation in
+C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\src\simulation\simulation.repository.ts:21:63
+
+  18 constructor(private readonly prisma: PrismaService) {}
+  19 
+  20 async createSimulation(input: CreateSimulationInput): Promise<SimulationResultDto> {
+→ 21   const simulation = await this.prisma.investmentSimulation.create(
+Foreign key constraint violated on the constraint: `InvestmentSimulation_investorId_fkey`
+    at ei.handleRequestError [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:228:13[90m)[39m
+    at ei.handleAndLogRequestError [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:174:12[90m)[39m
+    at ei.request [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:143:12[90m)[39m
+    at a [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\getPrismaClient.ts:833:24[90m)[39m
+    at SimulationRepository.createSimulation [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39msrc\simulation\simulation.repository.ts:21:24[90m)[39m
+    at SimulationService.createSimulation [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39msrc\simulation\simulation.service.ts:61:24[90m)[39m
+    at [90mC:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@nestjs\core[24m\router\router-execution-context.js:47:62
+    at [90mC:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@nestjs\core[24m\router\router-proxy.js:9:17 {
+  code: [32m'P2003'[39m,
+  meta: {
+    modelName: [32m'InvestmentSimulation'[39m,
+    constraint: [32m'InvestmentSimulation_investorId_fkey'[39m
+  },
+  clientVersion: [32m'6.19.3'[39m
+}
+[31m[Nest] 30340  - [39m11/28/2026, 2:36:38 PM [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mPOST /api/v1/opportunities/68ae2cac-bd29-457b-9682-3668ec2dbae3/simulations[39m
+[31m[Nest] 30340  - [39m11/28/2026, 2:36:38 PM [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.investmentSimulation.create()` invocation in
+C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\src\simulation\simulation.repository.ts:21:63
+
+  18 constructor(private readonly prisma: PrismaService) {}
+  19 
+  20 async createSimulation(input: CreateSimulationInput): Promise<SimulationResultDto> {
+→ 21   const simulation = await this.prisma.investmentSimulation.create(
+Foreign key constraint violated on the constraint: `InvestmentSimulation_investorId_fkey`
+    at ei.handleRequestError [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:228:13[90m)[39m
+    at ei.handleAndLogRequestError [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:174:12[90m)[39m
+    at ei.request [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:143:12[90m)[39m
+    at a [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\getPrismaClient.ts:833:24[90m)[39m
+    at SimulationRepository.createSimulation [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39msrc\simulation\simulation.repository.ts:21:24[90m)[39m
+    at SimulationService.createSimulation [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39msrc\simulation\simulation.service.ts:61:24[90m)[39m
+    at [90mC:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@nestjs\core[24m\router\router-execution-context.js:47:62
+    at [90mC:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@nestjs\core[24m\router\router-proxy.js:9:17 {
+  code: [32m'P2003'[39m,
+  meta: {
+    modelName: [32m'InvestmentSimulation'[39m,
+    constraint: [32m'InvestmentSimulation_investorId_fkey'[39m
+  },
+  clientVersion: [32m'6.19.3'[39m
+}
+FAIL tests/integration/acceso.int.spec.ts
+  ● Acceso del inversionista (integración) › CP-RF03-02: rol incorrecto en simulación › usuario con rol business -> 403 y no se crea simulación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "simulacionesNuevas": 0,
+    -   "status": 403,
+    +   "status": 500,
+      }
+
+    [0m [90m 293 |[39m
+     [90m 294 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 295 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m simulacionesNuevas[33m:[39m despues [33m-[39m antes })[33m.[39mtoEqual({
+     [90m     |[39m                                                                           [31m[1m^[22m[39m
+     [90m 296 |[39m         status[33m:[39m [35m403[39m[33m,[39m
+     [90m 297 |[39m         simulacionesNuevas[33m:[39m [35m0[39m[33m,[39m
+     [90m 298 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:295:75
+
+  ● Acceso del inversionista (integración) › CP-RF03-02: rol incorrecto en simulación › usuario con rol admin -> 403 y no se crea simulación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "simulacionesNuevas": 0,
+    -   "status": 403,
+    +   "status": 500,
+      }
+
+    [0m [90m 293 |[39m
+     [90m 294 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 295 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m simulacionesNuevas[33m:[39m despues [33m-[39m antes })[33m.[39mtoEqual({
+     [90m     |[39m                                                                           [31m[1m^[22m[39m
+     [90m 296 |[39m         status[33m:[39m [35m403[39m[33m,[39m
+     [90m 297 |[39m         simulacionesNuevas[33m:[39m [35m0[39m[33m,[39m
+     [90m 298 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:295:75
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › a) sin encabezado x-investor-id -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "revelaDetalleInterno": false,
+    +   "revelaDetalleInterno": true,
+        "status": 401,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › b) x-investor-id vacío -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "revelaDetalleInterno": false,
+    +   "revelaDetalleInterno": true,
+        "status": 401,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › c) Authorization "Bearer " vacío y sin x-investor-id -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "revelaDetalleInterno": false,
+    +   "revelaDetalleInterno": true,
+        "status": 401,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › d) x-investor-id manipulado (no es un UUID) -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "revelaDetalleInterno": false,
+    -   "status": 401,
+    +   "status": 200,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › e) x-investor-id con UUID inexistente -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "revelaDetalleInterno": false,
+    -   "status": 401,
+    +   "status": 200,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+FAIL tests/integration/auth.int.spec.ts
+  ● Auth · login (integración) › CP-RF02-02: login inválido › c) sin cuerpo -> 400 indicando los campos
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "email"
+    Received string:    "\"Bad Request Exception\""
+
+    [0m [90m 135 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m 136 |[39m       [36mfor[39m ([36mconst[39m campo [36mof[39m campos) {
+    [31m[1m>[22m[39m[90m 137 |[39m         expect([33mJSON[39m[33m.[39mstringify(res[33m.[39mbody[33m.[39mmessage))[33m.[39mtoContain(campo)[33m;[39m
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 138 |[39m       }
+     [90m 139 |[39m       expect(res[33m.[39mbody)[33m.[39mnot[33m.[39mtoHaveProperty([32m'token'[39m)[33m;[39m
+     [90m 140 |[39m     })[33m;[39m[0m
+
+      at tests/integration/auth.int.spec.ts:137:50
+
+  ● Auth · login (integración) › CP-RF02-02: login inválido › c) correo vacío -> 400 indicando los campos
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "email"
+    Received string:    "\"Bad Request Exception\""
+
+    [0m [90m 135 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m 136 |[39m       [36mfor[39m ([36mconst[39m campo [36mof[39m campos) {
+    [31m[1m>[22m[39m[90m 137 |[39m         expect([33mJSON[39m[33m.[39mstringify(res[33m.[39mbody[33m.[39mmessage))[33m.[39mtoContain(campo)[33m;[39m
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 138 |[39m       }
+     [90m 139 |[39m       expect(res[33m.[39mbody)[33m.[39mnot[33m.[39mtoHaveProperty([32m'token'[39m)[33m;[39m
+     [90m 140 |[39m     })[33m;[39m[0m
+
+      at tests/integration/auth.int.spec.ts:137:50
+
+  ● Auth · login (integración) › CP-RF02-02: login inválido › c) contraseña vacía -> 400 indicando los campos
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "password"
+    Received string:    "\"Bad Request Exception\""
+
+    [0m [90m 135 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m 136 |[39m       [36mfor[39m ([36mconst[39m campo [36mof[39m campos) {
+    [31m[1m>[22m[39m[90m 137 |[39m         expect([33mJSON[39m[33m.[39mstringify(res[33m.[39mbody[33m.[39mmessage))[33m.[39mtoContain(campo)[33m;[39m
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 138 |[39m       }
+     [90m 139 |[39m       expect(res[33m.[39mbody)[33m.[39mnot[33m.[39mtoHaveProperty([32m'token'[39m)[33m;[39m
+     [90m 140 |[39m     })[33m;[39m[0m
+
+      at tests/integration/auth.int.spec.ts:137:50
+
+  ● Auth · login (integración) › CP-RF02-02: login inválido › c) ambos vacíos -> 400 indicando los campos
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "email"
+    Received string:    "\"Bad Request Exception\""
+
+    [0m [90m 135 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m 136 |[39m       [36mfor[39m ([36mconst[39m campo [36mof[39m campos) {
+    [31m[1m>[22m[39m[90m 137 |[39m         expect([33mJSON[39m[33m.[39mstringify(res[33m.[39mbody[33m.[39mmessage))[33m.[39mtoContain(campo)[33m;[39m
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 138 |[39m       }
+     [90m 139 |[39m       expect(res[33m.[39mbody)[33m.[39mnot[33m.[39mtoHaveProperty([32m'token'[39m)[33m;[39m
+     [90m 140 |[39m     })[33m;[39m[0m
+
+      at tests/integration/auth.int.spec.ts:137:50
+
+[31m[Nest] 30340  - [39m11/28/2026, 2:36:42 PM [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mGET /api/v1/opportunities/abc/financial-detail[39m
+[31m[Nest] 30340  - [39m11/28/2026, 2:36:42 PM [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39mPrismaClientKnownRequestError: 
+Invalid `this.prisma.investmentOpportunity.findUnique()` invocation in
+C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\src\opportunities\opportunities.repository.ts:83:65
+
+  80 }
+  81 
+  82 async findFinancialDetailById(opportunityId: string): Promise<OpportunityFinancialDetailDto | null> {
+→ 83   const opportunity = await this.prisma.investmentOpportunity.findUnique(
+Inconsistent column data: Error creating UUID, invalid length: expected length 32 for simple format, found 3
+    at ei.handleRequestError [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:228:13[90m)[39m
+    at ei.handleAndLogRequestError [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:174:12[90m)[39m
+    at ei.request [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\RequestHandler.ts:143:12[90m)[39m
+    at a [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@prisma\client[24m\src\runtime\getPrismaClient.ts:833:24[90m)[39m
+    at OpportunitiesRepository.findFinancialDetailById [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39msrc\opportunities\opportunities.repository.ts:83:25[90m)[39m
+    at OpportunitiesService.getFinancialDetail [90m(C:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39msrc\opportunities\opportunities.service.ts:23:25[90m)[39m
+    at [90mC:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@nestjs\core[24m\router\router-execution-context.js:47:62
+    at [90mC:\Users\evely\OneDrive\Documents\GitHub\Proyecto-QA\JICA\backend\[39mnode_modules\[4m@nestjs\core[24m\router\router-proxy.js:9:17 {
+  code: [32m'P2023'[39m,
+  meta: {
+    modelName: [32m'InvestmentOpportunity'[39m,
+    message: [32m'Error creating UUID, invalid length: expected length 32 for simple format, found 3'[39m
+  },
+  clientVersion: [32m'6.19.3'[39m
+}
+FAIL tests/integration/detalle.int.spec.ts
+  ● RF-05 Detalle financiero (integración) › CP-RF05-03: las métricas vienen ordenadas por mes ascendente
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    +   "2026-03",
+        "2026-01",
+        "2026-02",
+    -   "2026-03",
+      ]
+
+    [0m [90m  99 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m detalle(oppId)[33m;[39m
+     [90m 100 |[39m     [36mconst[39m meses [33m=[39m res[33m.[39mbody[33m.[39mfinancialMetrics[33m.[39mmap((m[33m:[39m { month[33m:[39m string }) [33m=>[39m m[33m.[39mmonth)[33m;[39m
+    [31m[1m>[22m[39m[90m 101 |[39m     expect(meses)[33m.[39mtoEqual([[32m'2026-01'[39m[33m,[39m [32m'2026-02'[39m[33m,[39m [32m'2026-03'[39m])[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 102 |[39m   })[33m;[39m
+     [90m 103 |[39m
+     [90m 104 |[39m   it([32m'CP-RF05-04: id con formato inválido -> 400 o 404, nunca 500'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/integration/detalle.int.spec.ts:101:19)
+
+  ● RF-05 Detalle financiero (integración) › CP-RF05-04: id con formato inválido -> 400 o 404, nunca 500
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 500
+    Received array: [400, 404]
+
+    [0m [90m 104 |[39m   it([32m'CP-RF05-04: id con formato inválido -> 400 o 404, nunca 500'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 105 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m detalle([32m'abc'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 106 |[39m     expect([[35m400[39m[33m,[39m [35m404[39m])[33m.[39mtoContain(res[33m.[39mstatus)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 107 |[39m   })[33m;[39m
+     [90m 108 |[39m })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/detalle.int.spec.ts:106:24)
+
+FAIL tests/integration/opportunities.int.spec.ts
+  ● Listado de oportunidades (integración) › CP-RF04-02: oportunidad inactiva fuera del listado › c) eliminada lógicamente (deletedAt con estado available) -> no aparece en el listado
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "aparece": false,
+    +   "aparece": true,
+        "disponibleAparece": true,
+        "status": 200,
+      }
+
+    [0m [90m 268 |[39m         aparece[33m:[39m ids[33m.[39mincludes(obtenerId())[33m,[39m
+     [90m 269 |[39m         disponibleAparece[33m:[39m ids[33m.[39mincludes(idDisponible)[33m,[39m
+    [31m[1m>[22m[39m[90m 270 |[39m       })[33m.[39mtoEqual({
+     [90m     |[39m          [31m[1m^[22m[39m
+     [90m 271 |[39m         status[33m:[39m [35m200[39m[33m,[39m
+     [90m 272 |[39m         aparece[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 273 |[39m         disponibleAparece[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at tests/integration/opportunities.int.spec.ts:270:10
+
+PASS test/unit/simulation.controller.spec.ts
+PASS test/unit/opportunities.service.spec.ts
+PASS test/unit/simulation.confirm.spec.ts
+PASS test/unit/investments.repository.spec.ts
+PASS test/unit/simulation.repository.spec.ts
+PASS test/unit/opportunities.controller.spec.ts
+PASS test/unit/opportunities.financial.controller.spec.ts
+PASS test/unit/opportunities.financial.service.spec.ts
+PASS test/unit/simulation.service.spec.ts
+PASS test/unit/investments.service.spec.ts
+PASS test/unit/simulation.confirm-monto.spec.ts
+PASS test/unit/app.controller.spec.ts
+PASS test/unit/opportunities.repository.spec.ts
+PASS tests/integration/contracts.spec.ts
+PASS test/app.e2e-spec.ts
+PASS test/integration/investments.e2e-spec.ts
+PASS src/app.controller.spec.ts
+----------------------------------------|---------|----------|---------|---------|-------------------
+File                                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------------------------------|---------|----------|---------|---------|-------------------
+All files                               |   74.48 |    68.55 |   69.86 |   74.03 |                   
+ src                                    |   91.66 |      100 |   66.66 |    87.5 |                   
+  app.controller.ts                     |     100 |      100 |     100 |     100 |                   
+  app.service.ts                        |      80 |      100 |       0 |   66.66 | 6                 
+ src/auth                               |   95.34 |       80 |      90 |   94.59 |                   
+  auth.controller.ts                    |     100 |       75 |     100 |     100 | 8-16              
+  auth.repository.ts                    |   88.88 |       75 |      75 |   85.71 | 23                
+  auth.service.ts                       |   95.45 |    85.71 |     100 |      95 | 26                
+ src/auth/guards                        |   65.38 |       50 |      50 |   68.42 |                   
+  investor.guard.ts                     |     100 |       75 |     100 |     100 | 9                 
+  roles.guard.ts                        |      40 |     37.5 |   33.33 |      40 | 11-18             
+ src/auth/strategies                    |       0 |        0 |       0 |       0 |                   
+  jwt.strategy.ts                       |       0 |        0 |       0 |       0 | 1-21              
+ src/common/filters                     |     100 |      100 |     100 |     100 |                   
+  http-exception.filter.ts              |     100 |      100 |     100 |     100 |                   
+ src/common/utils                       |       0 |      100 |       0 |       0 |                   
+  maskData.ts                           |       0 |      100 |       0 |       0 | 2-12              
+ src/documents                          |       0 |      100 |       0 |       0 |                   
+  documents.processor.ts                |       0 |      100 |       0 |       0 | 1-9               
+  documents.service.ts                  |       0 |      100 |       0 |       0 | 1-13              
+ src/investments                        |   55.31 |    46.15 |   54.54 |      55 |                   
+  investments.controller.ts             |       0 |        0 |       0 |       0 | 2-34              
+  investments.repository.ts             |   84.61 |    66.66 |     100 |      90 | 47                
+  investments.service.ts                |   88.23 |       80 |      75 |   86.66 | 12,27             
+ src/investments/factories              |       0 |        0 |       0 |       0 |                   
+  risk-assessment.factory.ts            |       0 |        0 |       0 |       0 | 5-27              
+ src/opportunities                      |     100 |     82.5 |     100 |     100 |                   
+  opportunities.controller.ts           |     100 |       75 |     100 |     100 | 9-17              
+  opportunities.financial.controller.ts |     100 |       75 |     100 |     100 | 9-14              
+  opportunities.repository.ts           |     100 |    91.66 |     100 |     100 | 8                 
+  opportunities.service.ts              |     100 |     87.5 |     100 |     100 | 8                 
+ src/prisma                             |     100 |      100 |     100 |     100 |                   
+  prisma.service.ts                     |     100 |      100 |     100 |     100 |                   
+ src/simulation                         |   94.44 |    76.47 |     100 |   93.67 |                   
+  investment-intent.repository.ts       |      75 |       50 |     100 |   71.42 | 75-81             
+  simulation.confirm.controller.ts      |     100 |       75 |     100 |     100 | 10-16             
+  simulation.controller.ts              |     100 |       75 |     100 |     100 | 11-18             
+  simulation.repository.ts              |     100 |    83.33 |     100 |     100 | 18                
+  simulation.service.ts                 |   97.56 |    84.37 |     100 |   97.43 | 89                
+ src/simulation/strategies              |       0 |      100 |       0 |       0 |                   
+  high-risk.strategy.ts                 |       0 |      100 |       0 |       0 | 3-5               
+  low-risk.strategy.ts                  |       0 |      100 |       0 |       0 | 3-5               
+  medium-risk.strategy.ts               |       0 |      100 |       0 |       0 | 3-5               
+  risk-context.service.ts               |       0 |      100 |       0 |       0 | 3-11              
+----------------------------------------|---------|----------|---------|---------|-------------------
+
+Summary of all failing tests
+FAIL tests/integration/confirmacion.int.spec.ts (9.393 s)
+  ● RF-08 Confirmación (integración) › CP-RF08-01: confirmación válida con efecto de lado › responde 201 con estado CONFIRMED
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "CONFIRMED"
+    Received: "confirmed"
+
+    [0m [90m 93 |[39m     it([32m'responde 201 con estado CONFIRMED'[39m[33m,[39m () [33m=>[39m {
+     [90m 94 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 95 |[39m       expect(res[33m.[39mbody[33m.[39mstatus)[33m.[39mtoBe([32m'CONFIRMED'[39m)[33m;[39m
+     [90m    |[39m                               [31m[1m^[22m[39m
+     [90m 96 |[39m     })[33m;[39m
+     [90m 97 |[39m
+     [90m 98 |[39m     it([32m'registra 1 intención confirmada por 1000'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:95:31)
+
+  ● RF-08 Confirmación (integración) › CP-RF08-01: confirmación válida con efecto de lado › actualiza currentAmount de 5000 a 6000
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6000
+    Received: 5000
+
+    [0m [90m 104 |[39m     it([32m'actualiza currentAmount de 5000 a 6000'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 105 |[39m       [36mconst[39m opp [33m=[39m [36mawait[39m prisma[33m.[39minvestmentOpportunity[33m.[39mfindUnique({ where[33m:[39m { id[33m:[39m oppId } })[33m;[39m
+    [31m[1m>[22m[39m[90m 106 |[39m       expect([33mNumber[39m(opp[33m![39m[33m.[39mcurrentAmount))[33m.[39mtoBe([35m6000[39m)[33m;[39m
+     [90m     |[39m                                          [31m[1m^[22m[39m
+     [90m 107 |[39m     })[33m;[39m
+     [90m 108 |[39m   })[33m;[39m
+     [90m 109 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:106:42)
+
+  ● RF-08 Confirmación (integración) › CP-RF08-04: simulación ajena -> 403 o 404, sin intención para B
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 400
+    Received array: [403, 404]
+
+    [0m [90m 117 |[39m   it([32m'CP-RF08-04: simulación ajena -> 403 o 404, sin intención para B'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 118 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m confirmar([36mawait[39m simular(invA[33m,[39m [35m800[39m)[33m,[39m invB)[33m;[39m
+    [31m[1m>[22m[39m[90m 119 |[39m     expect([[35m403[39m[33m,[39m [35m404[39m])[33m.[39mtoContain(res[33m.[39mstatus)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 120 |[39m     expect([36mawait[39m prisma[33m.[39minvestmentIntent[33m.[39mcount({ where[33m:[39m { investorId[33m:[39m invB } }))[33m.[39mtoBe([35m0[39m)[33m;[39m
+     [90m 121 |[39m   })[33m;[39m
+     [90m 122 |[39m })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:119:24)
+
+FAIL test/unit/auth.service.spec.ts
+  ● AuthService › should register investor successfully
+
+    BadRequestException: No se pudo crear el perfil inversionista
+
+    [0m [90m 21 |[39m
+     [90m 22 |[39m     [36mif[39m ([33m![39muser[33m.[39minvestor) {
+    [31m[1m>[22m[39m[90m 23 |[39m       [36mthrow[39m [36mnew[39m [33mBadRequestException[39m([32m'No se pudo crear el perfil inversionista'[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 24 |[39m     }
+     [90m 25 |[39m
+     [90m 26 |[39m     [36mreturn[39m {[0m
+
+      at AuthService.register (src/auth/auth.service.ts:23:13)
+      at Object.<anonymous> (test/unit/auth.service.spec.ts:47:20)
+
+FAIL test/unit/opportunities.controller.auth.spec.ts
+  ● OpportunitiesController Auth Guards › should allow investor user in investor guard
+
+    TypeError: Cannot read properties of undefined (reading 'x-investor-id')
+
+    [0m [90m  6 |[39m   canActivate(context[33m:[39m [33mExecutionContext[39m)[33m:[39m boolean {
+     [90m  7 |[39m     [36mconst[39m request [33m=[39m context[33m.[39mswitchToHttp()[33m.[39mgetRequest[33m<[39m[33mAuthenticatedInvestorRequest[39m[33m>[39m()[33m;[39m
+    [31m[1m>[22m[39m[90m  8 |[39m     [36mconst[39m investorIdHeader [33m=[39m request[33m.[39mheaders[[32m'x-investor-id'[39m][33m;[39m
+     [90m    |[39m                                             [31m[1m^[22m[39m
+     [90m  9 |[39m     [36mconst[39m investorId [33m=[39m [33mArray[39m[33m.[39misArray(investorIdHeader) [33m?[39m investorIdHeader[[35m0[39m] [33m:[39m investorIdHeader[33m;[39m
+     [90m 10 |[39m
+     [90m 11 |[39m     [36mif[39m ([33m![39minvestorId) {[0m
+
+      at InvestorGuard.canActivate (src/auth/guards/investor.guard.ts:8:45)
+      at Object.<anonymous> (test/unit/opportunities.controller.auth.spec.ts:43:26)
+
+  ● OpportunitiesController Auth Guards › should attach demo investor user when no authenticated user exists in MVP mode
+
+    TypeError: Cannot read properties of undefined (reading 'x-investor-id')
+
+    [0m [90m  6 |[39m   canActivate(context[33m:[39m [33mExecutionContext[39m)[33m:[39m boolean {
+     [90m  7 |[39m     [36mconst[39m request [33m=[39m context[33m.[39mswitchToHttp()[33m.[39mgetRequest[33m<[39m[33mAuthenticatedInvestorRequest[39m[33m>[39m()[33m;[39m
+    [31m[1m>[22m[39m[90m  8 |[39m     [36mconst[39m investorIdHeader [33m=[39m request[33m.[39mheaders[[32m'x-investor-id'[39m][33m;[39m
+     [90m    |[39m                                             [31m[1m^[22m[39m
+     [90m  9 |[39m     [36mconst[39m investorId [33m=[39m [33mArray[39m[33m.[39misArray(investorIdHeader) [33m?[39m investorIdHeader[[35m0[39m] [33m:[39m investorIdHeader[33m;[39m
+     [90m 10 |[39m
+     [90m 11 |[39m     [36mif[39m ([33m![39minvestorId) {[0m
+
+      at InvestorGuard.canActivate (src/auth/guards/investor.guard.ts:8:45)
+      at Object.<anonymous> (test/unit/opportunities.controller.auth.spec.ts:54:26)
+
+  ● OpportunitiesController Auth Guards › should throw ForbiddenException when user is not investor
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: ForbiddenException
+    Received constructor: TypeError
+
+    Received message: "Cannot read properties of undefined (reading 'x-investor-id')"
+
+        [0m [90m  6 |[39m   canActivate(context[33m:[39m [33mExecutionContext[39m)[33m:[39m boolean {
+         [90m  7 |[39m     [36mconst[39m request [33m=[39m context[33m.[39mswitchToHttp()[33m.[39mgetRequest[33m<[39m[33mAuthenticatedInvestorRequest[39m[33m>[39m()[33m;[39m
+        [31m[1m>[22m[39m[90m  8 |[39m     [36mconst[39m investorIdHeader [33m=[39m request[33m.[39mheaders[[32m'x-investor-id'[39m][33m;[39m
+         [90m    |[39m                                             [31m[1m^[22m[39m
+         [90m  9 |[39m     [36mconst[39m investorId [33m=[39m [33mArray[39m[33m.[39misArray(investorIdHeader) [33m?[39m investorIdHeader[[35m0[39m] [33m:[39m investorIdHeader[33m;[39m
+         [90m 10 |[39m
+         [90m 11 |[39m     [36mif[39m ([33m![39minvestorId) {[0m
+
+      at InvestorGuard.canActivate (src/auth/guards/investor.guard.ts:8:45)
+      at test/unit/opportunities.controller.auth.spec.ts:60:32
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (test/unit/opportunities.controller.auth.spec.ts:60:74)
+      at Object.<anonymous> (test/unit/opportunities.controller.auth.spec.ts:60:74)
+
+FAIL tests/integration/acceso.int.spec.ts
+  ● Acceso del inversionista (integración) › CP-RF03-02: rol incorrecto en simulación › usuario con rol business -> 403 y no se crea simulación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "simulacionesNuevas": 0,
+    -   "status": 403,
+    +   "status": 500,
+      }
+
+    [0m [90m 293 |[39m
+     [90m 294 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 295 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m simulacionesNuevas[33m:[39m despues [33m-[39m antes })[33m.[39mtoEqual({
+     [90m     |[39m                                                                           [31m[1m^[22m[39m
+     [90m 296 |[39m         status[33m:[39m [35m403[39m[33m,[39m
+     [90m 297 |[39m         simulacionesNuevas[33m:[39m [35m0[39m[33m,[39m
+     [90m 298 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:295:75
+
+  ● Acceso del inversionista (integración) › CP-RF03-02: rol incorrecto en simulación › usuario con rol admin -> 403 y no se crea simulación
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "simulacionesNuevas": 0,
+    -   "status": 403,
+    +   "status": 500,
+      }
+
+    [0m [90m 293 |[39m
+     [90m 294 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 295 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m simulacionesNuevas[33m:[39m despues [33m-[39m antes })[33m.[39mtoEqual({
+     [90m     |[39m                                                                           [31m[1m^[22m[39m
+     [90m 296 |[39m         status[33m:[39m [35m403[39m[33m,[39m
+     [90m 297 |[39m         simulacionesNuevas[33m:[39m [35m0[39m[33m,[39m
+     [90m 298 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:295:75
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › a) sin encabezado x-investor-id -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "revelaDetalleInterno": false,
+    +   "revelaDetalleInterno": true,
+        "status": 401,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › b) x-investor-id vacío -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "revelaDetalleInterno": false,
+    +   "revelaDetalleInterno": true,
+        "status": 401,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › c) Authorization "Bearer " vacío y sin x-investor-id -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "revelaDetalleInterno": false,
+    +   "revelaDetalleInterno": true,
+        "status": 401,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › d) x-investor-id manipulado (no es un UUID) -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "revelaDetalleInterno": false,
+    -   "status": 401,
+    +   "status": 200,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+  ● Acceso del inversionista (integración) › CP-RF03-03: identificación ausente, vacía o manipulada › e) x-investor-id con UUID inexistente -> 401 sin información interna
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "revelaDetalleInterno": false,
+    -   "status": 401,
+    +   "status": 200,
+      }
+
+    [0m [90m 317 |[39m
+     [90m 318 |[39m       [90m// Se comparan ambos datos juntos para que, si falla, la salida muestre los dos[39m
+    [31m[1m>[22m[39m[90m 319 |[39m       expect({ status[33m:[39m res[33m.[39mstatus[33m,[39m revelaDetalleInterno })[33m.[39mtoEqual({
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 320 |[39m         status[33m:[39m [35m401[39m[33m,[39m
+     [90m 321 |[39m         revelaDetalleInterno[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 322 |[39m       })[33m;[39m[0m
+
+      at tests/integration/acceso.int.spec.ts:319:60
+
+FAIL tests/integration/auth.int.spec.ts
+  ● Auth · login (integración) › CP-RF02-02: login inválido › c) sin cuerpo -> 400 indicando los campos
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "email"
+    Received string:    "\"Bad Request Exception\""
+
+    [0m [90m 135 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m 136 |[39m       [36mfor[39m ([36mconst[39m campo [36mof[39m campos) {
+    [31m[1m>[22m[39m[90m 137 |[39m         expect([33mJSON[39m[33m.[39mstringify(res[33m.[39mbody[33m.[39mmessage))[33m.[39mtoContain(campo)[33m;[39m
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 138 |[39m       }
+     [90m 139 |[39m       expect(res[33m.[39mbody)[33m.[39mnot[33m.[39mtoHaveProperty([32m'token'[39m)[33m;[39m
+     [90m 140 |[39m     })[33m;[39m[0m
+
+      at tests/integration/auth.int.spec.ts:137:50
+
+  ● Auth · login (integración) › CP-RF02-02: login inválido › c) correo vacío -> 400 indicando los campos
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "email"
+    Received string:    "\"Bad Request Exception\""
+
+    [0m [90m 135 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m 136 |[39m       [36mfor[39m ([36mconst[39m campo [36mof[39m campos) {
+    [31m[1m>[22m[39m[90m 137 |[39m         expect([33mJSON[39m[33m.[39mstringify(res[33m.[39mbody[33m.[39mmessage))[33m.[39mtoContain(campo)[33m;[39m
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 138 |[39m       }
+     [90m 139 |[39m       expect(res[33m.[39mbody)[33m.[39mnot[33m.[39mtoHaveProperty([32m'token'[39m)[33m;[39m
+     [90m 140 |[39m     })[33m;[39m[0m
+
+      at tests/integration/auth.int.spec.ts:137:50
+
+  ● Auth · login (integración) › CP-RF02-02: login inválido › c) contraseña vacía -> 400 indicando los campos
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "password"
+    Received string:    "\"Bad Request Exception\""
+
+    [0m [90m 135 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m 136 |[39m       [36mfor[39m ([36mconst[39m campo [36mof[39m campos) {
+    [31m[1m>[22m[39m[90m 137 |[39m         expect([33mJSON[39m[33m.[39mstringify(res[33m.[39mbody[33m.[39mmessage))[33m.[39mtoContain(campo)[33m;[39m
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 138 |[39m       }
+     [90m 139 |[39m       expect(res[33m.[39mbody)[33m.[39mnot[33m.[39mtoHaveProperty([32m'token'[39m)[33m;[39m
+     [90m 140 |[39m     })[33m;[39m[0m
+
+      at tests/integration/auth.int.spec.ts:137:50
+
+  ● Auth · login (integración) › CP-RF02-02: login inválido › c) ambos vacíos -> 400 indicando los campos
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "email"
+    Received string:    "\"Bad Request Exception\""
+
+    [0m [90m 135 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m 136 |[39m       [36mfor[39m ([36mconst[39m campo [36mof[39m campos) {
+    [31m[1m>[22m[39m[90m 137 |[39m         expect([33mJSON[39m[33m.[39mstringify(res[33m.[39mbody[33m.[39mmessage))[33m.[39mtoContain(campo)[33m;[39m
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 138 |[39m       }
+     [90m 139 |[39m       expect(res[33m.[39mbody)[33m.[39mnot[33m.[39mtoHaveProperty([32m'token'[39m)[33m;[39m
+     [90m 140 |[39m     })[33m;[39m[0m
+
+      at tests/integration/auth.int.spec.ts:137:50
+
+FAIL tests/integration/detalle.int.spec.ts
+  ● RF-05 Detalle financiero (integración) › CP-RF05-03: las métricas vienen ordenadas por mes ascendente
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    +   "2026-03",
+        "2026-01",
+        "2026-02",
+    -   "2026-03",
+      ]
+
+    [0m [90m  99 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m detalle(oppId)[33m;[39m
+     [90m 100 |[39m     [36mconst[39m meses [33m=[39m res[33m.[39mbody[33m.[39mfinancialMetrics[33m.[39mmap((m[33m:[39m { month[33m:[39m string }) [33m=>[39m m[33m.[39mmonth)[33m;[39m
+    [31m[1m>[22m[39m[90m 101 |[39m     expect(meses)[33m.[39mtoEqual([[32m'2026-01'[39m[33m,[39m [32m'2026-02'[39m[33m,[39m [32m'2026-03'[39m])[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 102 |[39m   })[33m;[39m
+     [90m 103 |[39m
+     [90m 104 |[39m   it([32m'CP-RF05-04: id con formato inválido -> 400 o 404, nunca 500'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/integration/detalle.int.spec.ts:101:19)
+
+  ● RF-05 Detalle financiero (integración) › CP-RF05-04: id con formato inválido -> 400 o 404, nunca 500
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 500
+    Received array: [400, 404]
+
+    [0m [90m 104 |[39m   it([32m'CP-RF05-04: id con formato inválido -> 400 o 404, nunca 500'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 105 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m detalle([32m'abc'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 106 |[39m     expect([[35m400[39m[33m,[39m [35m404[39m])[33m.[39mtoContain(res[33m.[39mstatus)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 107 |[39m   })[33m;[39m
+     [90m 108 |[39m })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/detalle.int.spec.ts:106:24)
+
+FAIL tests/integration/opportunities.int.spec.ts
+  ● Listado de oportunidades (integración) › CP-RF04-02: oportunidad inactiva fuera del listado › c) eliminada lógicamente (deletedAt con estado available) -> no aparece en el listado
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "aparece": false,
+    +   "aparece": true,
+        "disponibleAparece": true,
+        "status": 200,
+      }
+
+    [0m [90m 268 |[39m         aparece[33m:[39m ids[33m.[39mincludes(obtenerId())[33m,[39m
+     [90m 269 |[39m         disponibleAparece[33m:[39m ids[33m.[39mincludes(idDisponible)[33m,[39m
+    [31m[1m>[22m[39m[90m 270 |[39m       })[33m.[39mtoEqual({
+     [90m     |[39m          [31m[1m^[22m[39m
+     [90m 271 |[39m         status[33m:[39m [35m200[39m[33m,[39m
+     [90m 272 |[39m         aparece[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 273 |[39m         disponibleAparece[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at tests/integration/opportunities.int.spec.ts:270:10
+
+
+Test Suites: 7 failed, 17 passed, 24 total
+Tests:       21 failed, 1 todo, 77 passed, 99 total
+Snapshots:   0 total
+Time:        37.172 s, estimated 105 s
+Ran all test suites.

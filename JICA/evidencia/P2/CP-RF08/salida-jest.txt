@@ -1,0 +1,65 @@
+FAIL tests/integration/confirmacion.int.spec.ts
+  RF-08 Confirmación (integración)
+    √ CP-RF08-03: simulación inexistente -> 404 sin crear intención (11 ms)
+    × CP-RF08-04: simulación ajena -> 403 o 404, sin intención para B (20 ms)
+    CP-RF08-01: confirmación válida con efecto de lado
+      × responde 201 con estado CONFIRMED (4 ms)
+      √ registra 1 intención confirmada por 1000 (4 ms)
+      × actualiza currentAmount de 5000 a 6000 (3 ms)
+
+  ● RF-08 Confirmación (integración) › CP-RF08-01: confirmación válida con efecto de lado › responde 201 con estado CONFIRMED
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "CONFIRMED"
+    Received: "confirmed"
+
+      93 |     it('responde 201 con estado CONFIRMED', () => {
+      94 |       expect(res.status).toBe(201);
+    > 95 |       expect(res.body.status).toBe('CONFIRMED');
+         |                               ^
+      96 |     });
+      97 |
+      98 |     it('registra 1 intención confirmada por 1000', async () => {
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:95:31)
+
+  ● RF-08 Confirmación (integración) › CP-RF08-01: confirmación válida con efecto de lado › actualiza currentAmount de 5000 a 6000
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6000
+    Received: 5000
+
+      104 |     it('actualiza currentAmount de 5000 a 6000', async () => {
+      105 |       const opp = await prisma.investmentOpportunity.findUnique({ where: { id: oppId } });
+    > 106 |       expect(Number(opp!.currentAmount)).toBe(6000);
+          |                                          ^
+      107 |     });
+      108 |   });
+      109 |
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:106:42)
+
+  ● RF-08 Confirmación (integración) › CP-RF08-04: simulación ajena -> 403 o 404, sin intención para B
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 400
+    Received array: [403, 404]
+
+      117 |   it('CP-RF08-04: simulación ajena -> 403 o 404, sin intención para B', async () => {
+      118 |     const res = await confirmar(await simular(invA, 800), invB);
+    > 119 |     expect([403, 404]).toContain(res.status);
+          |                        ^
+      120 |     expect(await prisma.investmentIntent.count({ where: { investorId: invB } })).toBe(0);
+      121 |   });
+      122 | });
+
+      at Object.<anonymous> (tests/integration/confirmacion.int.spec.ts:119:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 2 passed, 5 total
+Snapshots:   0 total
+Time:        2.4 s, estimated 5 s
+Ran all test suites matching tests/integration/confirmacion.int.spec.ts.

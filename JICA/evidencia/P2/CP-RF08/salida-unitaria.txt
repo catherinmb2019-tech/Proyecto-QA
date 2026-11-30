@@ -1,0 +1,11 @@
+PASS test/unit/simulation.confirm-monto.spec.ts
+  CP-RF08-05: monto confirmado igual al simulado
+    √ monto simulado 1000 se registra igual (12 ms)
+    √ monto simulado 1000.01 se registra igual (2 ms)
+    √ monto simulado 0.01 se registra igual (2 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        1.574 s, estimated 2 s
+Ran all test suites matching test/unit/simulation.confirm-monto.spec.ts.
